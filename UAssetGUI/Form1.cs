@@ -262,84 +262,12 @@ namespace UAssetGUI
 
         private string[] versionOptionsKeys = new string[]
         {
-            "Unknown",
-            "4.0",
-            "4.1",
-            "4.2",
-            "4.3",
-            "4.4",
-            "4.5",
-            "4.6",
-            "4.7",
-            "4.8",
-            "4.9",
-            "4.10",
-            "4.11",
-            "4.12",
-            "4.13",
-            "4.14",
-            "4.15",
-            "4.16",
-            "4.17",
-            "4.18",
-            "4.19",
-            "4.20",
-            "4.21",
-            "4.22",
-            "4.23",
-            "4.24",
-            "4.25",
-            "4.26",
-            "4.27",
-            "5.0EA",
-            "5.0",
-            "5.1",
-            "5.2",
-            "5.3",
-            "5.4",
-            "5.5",
-            "5.6",
+            "Delta (UE4.27)",
         };
 
         private EngineVersion[] versionOptionsValues = new EngineVersion[]
         {
-            EngineVersion.UNKNOWN,
-            EngineVersion.VER_UE4_0,
-            EngineVersion.VER_UE4_1,
-            EngineVersion.VER_UE4_2,
-            EngineVersion.VER_UE4_3,
-            EngineVersion.VER_UE4_4,
-            EngineVersion.VER_UE4_5,
-            EngineVersion.VER_UE4_6,
-            EngineVersion.VER_UE4_7,
-            EngineVersion.VER_UE4_8,
-            EngineVersion.VER_UE4_9,
-            EngineVersion.VER_UE4_10,
-            EngineVersion.VER_UE4_11,
-            EngineVersion.VER_UE4_12,
-            EngineVersion.VER_UE4_13,
-            EngineVersion.VER_UE4_14,
-            EngineVersion.VER_UE4_15,
-            EngineVersion.VER_UE4_16,
-            EngineVersion.VER_UE4_17,
-            EngineVersion.VER_UE4_18,
-            EngineVersion.VER_UE4_19,
-            EngineVersion.VER_UE4_20,
-            EngineVersion.VER_UE4_21,
-            EngineVersion.VER_UE4_22,
-            EngineVersion.VER_UE4_23,
-            EngineVersion.VER_UE4_24,
-            EngineVersion.VER_UE4_25,
-            EngineVersion.VER_UE4_26,
             EngineVersion.VER_UE4_27,
-            EngineVersion.VER_UE5_0EA,
-            EngineVersion.VER_UE5_0,
-            EngineVersion.VER_UE5_1,
-            EngineVersion.VER_UE5_2,
-            EngineVersion.VER_UE5_3,
-            EngineVersion.VER_UE5_4,
-            EngineVersion.VER_UE5_5,
-            EngineVersion.VER_UE5_6,
         };
 
         public static readonly string GitHubRepo = "atenfyr/UAssetGUI";
@@ -1612,25 +1540,11 @@ namespace UAssetGUI
 
         public void SetParsingVersion(EngineVersion ver)
         {
-            if (ver == ParsingVersion) return;
-
-            for (int i = 0; i < versionOptionsValues.Length; i++)
+            if (comboSpecifyVersion.Items.Count == 0) return;
+            if (comboSpecifyVersion.SelectedIndex != 0)
             {
-                if (versionOptionsValues[i] == ver)
-                {
-                    comboSpecifyVersion.SelectedIndex = i;
-                    UpdateComboSpecifyVersion();
-                    return;
-                }
+                comboSpecifyVersion.SelectedIndex = 0;
             }
-
-            string verStringRepresentation = "(" + Convert.ToString((int)ver) + ")";
-            comboSpecifyVersion.Items.Add(verStringRepresentation);
-            Array.Resize(ref versionOptionsKeys, versionOptionsKeys.Length + 1);
-            versionOptionsKeys[versionOptionsKeys.Length - 1] = verStringRepresentation;
-            Array.Resize(ref versionOptionsValues, versionOptionsValues.Length + 1);
-            versionOptionsValues[versionOptionsValues.Length - 1] = ver;
-            comboSpecifyVersion.SelectedIndex = versionOptionsKeys.Length - 1;
             UpdateComboSpecifyVersion();
         }
 
